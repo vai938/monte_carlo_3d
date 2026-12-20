@@ -134,6 +134,14 @@ export class SampleScene {
     this.controls.autoRotate = options.autoRotate;
     this.controls.addEventListener('change', () => (this.dirty = true));
 
+    // A plain wheel scrolls the page; only ctrl/⌘ + wheel (and trackpad pinch,
+    // which arrives as ctrl + wheel) reaches OrbitControls and zooms. The
+    // listener runs in the capture phase on the container, before the canvas.
+    container.addEventListener('wheel', this.onWheel, { capture: true, passive: true });
+    // Vertical one-finger swipes scroll the page; horizontal drags rotate and
+    // two-finger pinch zooms. OrbitControls sets 'none' on connect.
+    this.renderer.domElement.style.touchAction = 'pan-y';
+
     this.material = new THREE.ShaderMaterial({
       vertexShader: POINT_VERTEX,
       fragmentShader: POINT_FRAGMENT,
@@ -184,6 +192,7 @@ export class SampleScene {
 
   dispose(): void {
     cancelAnimationFrame(this.raf);
+    this.container.removeEventListener('wheel', this.onWheel, { capture: true });
     this.resizeObserver.disconnect();
     this.intersectionObserver.disconnect();
     this.controls.dispose();
@@ -193,6 +202,10 @@ export class SampleScene {
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
+
+  private onWheel = (event: WheelEvent): void => {
+    if (!event.ctrlKey && !event.metaKey) event.stopPropagation();
+  };
 
   private loop = (): void => {
     this.raf = requestAnimationFrame(this.loop);

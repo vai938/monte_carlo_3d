@@ -189,13 +189,20 @@ main {
   overflow: hidden;
 }
 
+@media (min-width: 1041px) {
+  .viewport {
+    position: sticky;
+    top: 16px;
+  }
+}
+
 .viewport-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .viewport-canvas:active {
@@ -246,13 +253,21 @@ main {
   height: 6px;
 }
 
-.viewport-toggle {
+.viewport-tools {
   position: absolute;
   top: 10px;
   right: 10px;
-  padding: 4px 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.viewport-tool {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
   font: inherit;
   font-size: var(--step--1);
+  line-height: 1;
   color: var(--graphite);
   background: rgba(251, 252, 250, 0.88);
   border: 1px solid var(--rule);
@@ -263,7 +278,7 @@ main {
     border-color 160ms var(--ease);
 }
 
-.viewport-toggle:hover {
+.viewport-tool:hover {
   color: var(--ink);
   border-color: var(--graphite-soft);
 }
@@ -321,6 +336,7 @@ main {
 
 .estimate:has(.estimate-empty) {
   align-items: center;
+  min-height: 0;
 }
 
 .estimate-empty {
@@ -365,7 +381,7 @@ main {
 }
 
 .progress {
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 .progress-track {
@@ -631,6 +647,10 @@ main {
 
 .slider:active::-webkit-slider-thumb {
   transform: scale(1.12);
+}
+
+.readout .actions {
+  margin-top: 20px;
 }
 
 .actions {
@@ -957,7 +977,16 @@ main {
   }
 
   .viewport {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 5 / 4;
+    min-height: 0;
+  }
+
+  .masthead {
+    gap: 12px;
+  }
+
+  .masthead-title p {
+    font-size: var(--step--1);
   }
 
   .panel {

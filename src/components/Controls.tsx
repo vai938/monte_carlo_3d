@@ -35,7 +35,7 @@ function useCommittedField(value: number, validate: (n: number) => string | null
 
 export function Controls() {
   const controller = useController();
-  const { status, estimatorId, seed, target, speedIndex, n } = useSnapshot();
+  const { estimatorId, seed, target, speedIndex } = useSnapshot();
   const ids = { samples: useId(), samplesError: useId(), speed: useId(), seed: useId(), seedError: useId() };
 
   const samples = useCommittedField(
@@ -55,23 +55,9 @@ export function Controls() {
 
   const onSubmit = (event: FormEvent) => event.preventDefault();
 
-  const primaryLabel =
-    status === 'running' ? 'Pause' : status === 'paused' ? 'Resume' : status === 'done' ? 'Run with a new seed' : 'Run';
 
   return (
-    <form className="controls" onSubmit={onSubmit} aria-label="Simulation controls">
-      <div className="actions">
-        <button type="button" className="button button-primary" onClick={() => controller.toggle()}>
-          {primaryLabel}
-        </button>
-        <button type="button" className="button" onClick={() => controller.reset()} disabled={n === 0}>
-          Reset
-        </button>
-        <button type="button" className="button" onClick={() => downloadCsv(controller.sim)} disabled={n === 0}>
-          Export CSV
-        </button>
-      </div>
-
+    <form className="controls" onSubmit={onSubmit} aria-label="Simulation settings">
       <fieldset className="control-group">
         <legend>Estimator</legend>
         <div className="estimator-options">
@@ -187,5 +173,27 @@ export function Controls() {
       </div>
 
     </form>
+  );
+}
+
+/** Run/Pause, Reset and Export CSV. Rendered under the estimate readout. */
+export function RunActions() {
+  const controller = useController();
+  const { status, n } = useSnapshot();
+  const primaryLabel =
+    status === 'running' ? 'Pause' : status === 'paused' ? 'Resume' : status === 'done' ? 'Run with a new seed' : 'Run';
+
+  return (
+    <div className="actions">
+      <button type="button" className="button button-primary" onClick={() => controller.toggle()}>
+        {primaryLabel}
+      </button>
+      <button type="button" className="button" onClick={() => controller.reset()} disabled={n === 0}>
+        Reset
+      </button>
+      <button type="button" className="button" onClick={() => downloadCsv(controller.sim)} disabled={n === 0}>
+        Export CSV
+      </button>
+    </div>
   );
 }

@@ -77,7 +77,7 @@ export function SampleView() {
           className="viewport-canvas"
           tabIndex={0}
           role="img"
-          aria-label={`3D view of ${formatInt(Math.min(snapshot.n, DISPLAY_CAPACITY))} sampled points, ${estimator.summary.toLowerCase()}. Drag or use the arrow keys to rotate, plus and minus to zoom.`}
+          aria-label={`3D view of ${formatInt(Math.min(snapshot.n, DISPLAY_CAPACITY))} sampled points, ${estimator.summary.toLowerCase()}. Drag or use the arrow keys to rotate. Zoom with the zoom buttons, the plus and minus keys, or control or command with the scroll wheel.`}
           onKeyDown={onKeyDown}
           onPointerDown={() => setRotate(false)}
         />
@@ -89,14 +89,17 @@ export function SampleView() {
       </div>
 
       {!useFallback && (
-        <button
-          type="button"
-          className="viewport-toggle"
-          aria-pressed={rotate}
-          onClick={() => setRotate((on) => !on)}
-        >
-          {rotate ? 'Stop rotation' : 'Rotate view'}
-        </button>
+        <div className="viewport-tools">
+          <button type="button" className="viewport-tool" aria-label="Zoom out" onClick={() => sceneRef.current?.zoom(1.15)}>
+            −
+          </button>
+          <button type="button" className="viewport-tool" aria-label="Zoom in" onClick={() => sceneRef.current?.zoom(0.87)}>
+            +
+          </button>
+          <button type="button" className="viewport-tool" aria-pressed={rotate} onClick={() => setRotate((on) => !on)}>
+            {rotate ? 'Stop rotation' : 'Rotate view'}
+          </button>
+        </div>
       )}
 
       <figcaption id="fig1-caption" className="viewport-caption">

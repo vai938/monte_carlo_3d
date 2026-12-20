@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useSnapshot } from '../app/context';
 import { DARTBOARD, ESTIMATORS } from '../sim/estimators';
 import { formatInt, formatSmall, matchingPrefix } from '../lib/format';
@@ -17,7 +18,8 @@ function statusLine(status: string, n: number, target: number, estimate: string,
   }
 }
 
-export function Readout() {
+/** `actions` renders directly under the estimate, so Run stays on the first screen. */
+export function Readout({ actions }: { actions?: ReactNode }) {
   const { estimatorId, n, hits, hits2d, target, status } = useSnapshot();
   const estimator = ESTIMATORS[estimatorId];
 
@@ -66,6 +68,17 @@ export function Readout() {
           : `${estimator.name}, ${estimator.formula}`}
       </p>
 
+      <div className="progress">
+        <div className="progress-track" aria-hidden="true">
+          <div className="progress-fill" style={{ transform: `scaleX(${progress})` }} />
+        </div>
+        <span className="progress-label">
+          {formatInt(n)} of {formatInt(target)} samples
+        </span>
+      </div>
+
+      {actions}
+
       <dl className="figures">
         <div>
           <dt>Absolute error</dt>
@@ -89,15 +102,6 @@ export function Readout() {
           </dd>
         </div>
       </dl>
-
-      <div className="progress">
-        <div className="progress-track" aria-hidden="true">
-          <div className="progress-fill" style={{ transform: `scaleX(${progress})` }} />
-        </div>
-        <span className="progress-label">
-          {formatInt(n)} of {formatInt(target)} samples
-        </span>
-      </div>
 
       <p className="visually-hidden" aria-live="polite">
         {statusLine(status, n, target, formatted, hasEstimate ? formatSmall(error) : 'undefined')}

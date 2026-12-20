@@ -1,5 +1,5 @@
 import { ControllerProvider } from './app/context';
-import { Controls } from './components/Controls';
+import { Controls, RunActions } from './components/Controls';
 import { ConvergenceCharts } from './components/ConvergenceCharts';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Method, PAPER, PAPER_URL } from './components/Method';
@@ -39,7 +39,7 @@ export default function App() {
             <SampleView />
           </ErrorBoundary>
           <div className="panel" id="controls">
-            <Readout />
+            <Readout actions={<RunActions />} />
             <Controls />
           </div>
         </div>
