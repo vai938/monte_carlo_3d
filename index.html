@@ -1,15 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>Monte Carlo 3D Pi Estimation</title>
-    <meta name="description" content="Monte Carlo Estimation of Pi using an interactive 3D model with Three.js and GSAP." />
-    <meta property="og:title" content="Monte Carlo 3D Pi Estimation" />
-    <meta property="og:description" content="Monte Carlo Estimation of Pi using an interactive 3D model with Three.js and GSAP." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monte Carlo π in 3D</title>
+    <meta
+      name="description"
+      content="Interactive Monte Carlo estimation of π: sample points in 3D, watch the estimate converge, and compare it with the classic 2D dartboard method."
+    />
+    <meta name="theme-color" content="#f4f6f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Monte Carlo π in 3D" />
+    <meta
+      property="og:description"
+      content="Sample points in 3D, watch the estimate of π converge, and compare it with the 2D dartboard method."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>This simulation needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
